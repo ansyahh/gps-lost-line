@@ -20,6 +20,11 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
+    # Read back what was written and confirm it is exactly the line.
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE + "\n":
+        raise SystemExit("entry.txt does not match the entry line")
 
 
 if __name__ == "__main__":
